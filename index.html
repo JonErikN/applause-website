@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applause Consulting AS - Fractional Engineering Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        header {
+            background-color: #f8f8f8;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: #666;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background-color: #f8f8f8;
+                border-bottom: 1px solid #e0e0e0;
+                padding: 1rem 2rem;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .menu a {
+                padding: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: relative;
+            }
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .hero {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #000;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #333;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-photo {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1;
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            justify-self: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .quote {
+            font-family: 'Courier New', monospace;
+            font-style: italic;
+            color: #666;
+            border-left: 3px solid #000;
+            padding-left: 1rem;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        .services {
+            background-color: #f8f8f8;
+        }
+
+        .services h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .pricing {
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-box {
+            background-color: #f8f8f8;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-box h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .pricing-box ul {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-box li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .contact {
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .contact-options {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background-color: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .contact-link svg {
+            flex-shrink: 0;
+        }
+
+        .contact-divider {
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .contact-divider::before,
+        .contact-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: #ddd;
+            margin: 0 1rem;
+            max-width: 100px;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group button {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-group button:hover {
+            background-color: #333;
+        }
+
+        footer {
+            background-color: #f8f8f8;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .services h2,
+            .pricing h2,
+            .contact h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Applause Consulting</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="menu" id="menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Fractional Engineering Manager</h1>
+            <p>Expert hardware & IoT leadership on your terms</p>
+            <a href="#contact" class="cta-button">Get in Touch</a>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-photo">
+                <img src="jon-photo.jpg" alt="Jon Nordskog" style="filter: grayscale(100%);">
+            </div>
+            <div class="about-text">
+                <h2>About Jon Nordskog</h2>
+                <p>Engineering Manager with 10+ years in hardware and IoT ecosystems. Currently leading a high-performing hardware & IoT team at ABAX AS in Norway, managing 6 engineers across embedded systems, firmware, and hardware design.</p>
+                <p>I specialize in building technical teams, establishing engineering culture, and solving the unique challenges that come with managing hardware + software integration.</p>
+                <div class="quote">"The best teams aren't built by accident. They're built by someone who cares enough to get it right."</div>
+                <p>Available for fractional engagement: weekends, afternoons, or flexible sprint-based work. Perfect fit for startups and scale-ups that need experienced EM guidance without the full-time commitment.</p>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Team Leadership</h3>
+                    <p>Build and scale your engineering team. Hiring strategy, interviewing, onboarding, and 1:1 coaching to develop your engineers into leaders.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Process & Structure</h3>
+                    <p>Establish engineering practices: sprints, code review, testing strategy, and technical roadmaps. Turn chaos into predictability.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Hardware + Software Sync</h3>
+                    <p>Navigate the unique challenges of managing both hardware and software teams. From firmware to PCB, I've managed it all.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Interim Leadership</h3>
+                    <p>Need an EM while you search for a full-time hire? Stabilize your team and maintain momentum without losing pace.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Technical Hiring</h3>
+                    <p>Build your interviewing process from scratch. Define roles, source candidates, conduct technical assessments.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Strategy & Planning</h3>
+                    <p>Set quarterly goals, align teams to OKRs, and build product roadmaps that engineering can actually execute.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <h2>Flexible Engagement Models</h2>
+            <div class="pricing-box">
+                <h3>Hourly Consultation</h3>
+                <p class="price">1200 - 1800 NOK/hour</p>
+                <ul>
+                    <li>✓ Ad-hoc advice & mentoring</li>
+                    <li>✓ Interview loops</li>
+                    <li>✓ Strategy sessions</li>
+                    <li>✓ Process reviews</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">Minimum 4-hour engagement</p>
+            </div>
+            <div class="pricing-box">
+                <h3>Monthly Retainer</h3>
+                <p class="price">15,000 - 25,000 NOK/month</p>
+                <ul>
+                    <li>✓ 8-12 hours per month</li>
+                    <li>✓ Regular 1:1s with your team</li>
+                    <li>✓ Ongoing mentorship</li>
+                    <li>✓ Strategic input</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">Perfect for scale-ups needing continuous support</p>
+            </div>
+            <div class="pricing-box">
+                <h3>Project-Based</h3>
+                <p class="price">Custom Quote</p>
+                <ul>
+                    <li>✓ Hiring & team building</li>
+                    <li>✓ Process overhaul</li>
+                    <li>✓ Interim leadership</li>
+                    <li>✓ Other specialized work</li>
+                </ul>
+                <p style="color: #666; font-size: 0.9rem;">Scope and timeline negotiable</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Ready to Talk?</h2>
+            <p>Let's discuss how I can help your team succeed.</p>
+            
+            <div class="contact-options">
+                <a href="mailto:applause@applause.no" class="contact-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span>applause@applause.no</span>
+                </a>
+                <a href="https://www.linkedin.com/in/jonnordskog/" target="_blank" rel="noopener" class="contact-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span>Connect on LinkedIn</span>
+                </a>
+            </div>
+
+            <div class="contact-divider">
+                <span>or send a message</span>
+            </div>
+
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Applause Consulting AS. All rights reserved.</p>
+        <p>Based in Larvik, Norway</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('menu').classList.remove('active');
+            });
+        });
+
+        // Photo upload handling
+        function setupPhotoUpload() {
+            const photoPlaceholder = document.getElementById('photoPlaceholder');
+            const photoText = document.getElementById('photoText');
+            
+            // Create hidden file input
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.style.display = 'none';
+            
+            photoText.parentElement.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        photoPlaceholder.src = event.target.result;
+                        photoPlaceholder.style.display = 'block';
+                        photoText.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            document.body.appendChild(fileInput);
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            const formData = {
+                name: form.name.value,
+                email: form.email.value,
+                company: form.company.value,
+                message: form.message.value
+            };
+            
+            try {
+                const response = await fetch('http://10.0.0.199:3000/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert('Thank you! Your message has been sent. Jon will get back to you soon.');
+                    form.reset();
+                } else {
+                    alert('Something went wrong. Please email jon.erik@applause.no directly.');
+                }
+            } catch (error) {
+                alert('Connection error. Please email jon.erik@applause.no directly.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        setupPhotoUpload();
+    </script>
+</body>
+</html>
